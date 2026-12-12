@@ -33,7 +33,11 @@ var options = new Utf8JsonParserOptions
 };
 
 // Parse multiple JSON values separated by whitespace
-var document = Utf8JsonDocument.Parse(utf8JsonSequence, options);
+var parser = new Utf8JsonParserContext(utf8JsonSequence, options);
+while (parser.HasNextDocument)
+{
+	using var document = parser.Parse();
+}
 ```
 
 #### 5. Case-Insensitive Property Names
@@ -47,7 +51,8 @@ var options = new Utf8JsonParserOptions
 	PropertyNameCaseInsensitive = true
 };
 
-var document = Utf8JsonDocument.Parse(utf8JsonSequence, options);
+var parser = new Utf8JsonParserContext(utf8JsonSequence, options);
+using var document = parser.Parse();
 
 // Both "Name" and "name" will be found
 var value = document.RootElement.GetProperty("name");
@@ -66,7 +71,8 @@ using YuuSaku.Text.Utf8Json;
 
 // Parse JSON data
 var utf8Json = new Utf8StringSequence("{\"name\":\"John\",\"age\":30}");
-var document = Utf8JsonDocument.Parse(utf8Json);
+var parser = new Utf8JsonParserContext(utf8Json, options);
+using var document = parser.Parse();
 
 // Access properties
 var name = document.RootElement.GetProperty("name").GetString();
@@ -147,7 +153,12 @@ var options = new Utf8JsonParserOptions
 };
 
 // 空白で区切られた複数の JSON 値をパース
-var document = Utf8JsonDocument.Parse(utf8JsonSequence, options);
+var parser = new Utf8JsonParserContext(utf8JsonSequence, options);
+while (parser.HasNextDocument)
+{
+	using var document = parser.Parse();
+}
+
 ```
 
 #### 5. プロパティ名の大文字小文字を区別しない参照
@@ -161,7 +172,8 @@ var options = new Utf8JsonParserOptions
 	PropertyNameCaseInsensitive = true
 };
 
-var document = Utf8JsonDocument.Parse(utf8JsonSequence, options);
+var parser = new Utf8JsonParserContext(utf8JsonSequence, options);
+using var document = parser.Parse();
 
 // "Name" と "name" の両方が検索可能
 var value = document.RootElement.GetProperty("name");
@@ -180,7 +192,8 @@ using YuuSaku.Text.Utf8Json;
 
 // JSON データをパース
 var utf8Json = new Utf8StringSequence("{\"name\":\"John\",\"age\":30}");
-var document = Utf8JsonDocument.Parse(utf8Json);
+var parser = new Utf8JsonParserContext(utf8Json, options);
+using var document = parser.Parse();
 
 // プロパティにアクセス
 var name = document.RootElement.GetProperty("name").GetString();

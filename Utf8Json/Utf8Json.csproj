@@ -6,10 +6,27 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <Title>YuuSaku.Text.Utf8Json</Title>
+    <Version>1.0.0</Version>
+    <Description>'Utf8Json' is a high-performance, memory-efficient JSON parsing library for .NET that operates directly on UTF-8 encoded data. Unlike `System.Text.Json.JsonDocument`, Utf8Json minimizes memory allocations by avoiding unnecessary string copies during parsing.
+'Utf8Json' は、UTF-8 エンコードされたデータを直接操作する、高性能でメモリ効率の優れた .NET 用 JSON パースライブラリです。`System.Text.Json.JsonDocument` と異なり、Utf8Json はパース中に不要な文字列のコピーを作成しないため、メモリ割り当てを最小限に抑えます。</Description>
+    <Copyright>Copyright (c) 2026 Yuuya Sakurai</Copyright>
+    <PackageProjectUrl>https://github.com/YuuSaku153/Utf8Json</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/YuuSaku153/Utf8Json</RepositoryUrl>
+    <PackageTags>Utf8Json</PackageTags>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
   
   <ItemGroup>
     <InternalsVisibleTo Include="Utf8Json.Tests" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
   </ItemGroup>
 
   <ItemGroup>
