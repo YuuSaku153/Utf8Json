@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Utf8Json.Tests/Utf8Json.Tests.csproj" Id="6f1ceae9-7df8-4a8c-9428-ad9bea604173" />
+  <Project Path="Utf8Json/Utf8Json.csproj" />
+</Solution>

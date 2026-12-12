@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <InternalsVisibleTo Include="Utf8Json.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YuuSaku.Text.Utf8String" Version="1.2.0" />
+  </ItemGroup>
+
+</Project>
