@@ -19,7 +19,11 @@ namespace YuuSaku.Text.Utf8Json
         ArrayStart = 5,
         ArrayNextChildren = 6,
         ArrayEnd = 7,
-        Scalar = 8,
+        ScalarNumber = 8,
+        ScalarString = 9,
+        ScalarTrue = 10,
+        ScalarFalse = 11,
+        ScalarNull = 12,
     }
 
 }

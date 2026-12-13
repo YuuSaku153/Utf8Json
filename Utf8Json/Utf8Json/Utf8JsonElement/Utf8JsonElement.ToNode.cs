@@ -17,8 +17,8 @@ namespace YuuSaku.Text.Utf8Json
     public readonly partial struct Utf8JsonElement
     {
         /// <summary>
-        /// Convert JSON elements to <exception cref="System.Text.Json.Nodes.JsonNode">.<br/>
-        /// JSON 要素を <exception cref="System.Text.Json.Nodes.JsonNode"> に変換する。
+        /// Convert JSON elements to <see cref="System.Text.Json.Nodes.JsonNode"/>.<br/>
+        /// JSON 要素を <see cref="System.Text.Json.Nodes.JsonNode"/> に変換する。
         /// </summary>
         /// <returns>System.Text.Json.JsonNode</returns>
         /// <param name="propertyNameCaseInsensitive">Configure `JsonNode` to perform case-insensitive comparisons of property names when searching for nodes.<br/>
@@ -53,7 +53,12 @@ namespace YuuSaku.Text.Utf8Json
                             new StdJson.Nodes.JsonNodeOptions { PropertyNameCaseInsensitive = propertyNameCaseInsensitive });
                         return nodes;
                     }
-                case InternalElementType.Scalar:
+                case InternalElementType.ScalarNumber:
+                case InternalElementType.ScalarString:
+                case InternalElementType.ScalarTrue:
+                case InternalElementType.ScalarFalse:
+                case InternalElementType.ScalarNull:
+
                     {
                         var reader = new StdJson.Utf8JsonReader(_document.GetJsonSequence(start.Position, start.Length), stdoption);
                         var nodes = StdJson.Nodes.JsonNode.Parse(ref reader,

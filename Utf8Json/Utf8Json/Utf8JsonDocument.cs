@@ -46,6 +46,8 @@ namespace YuuSaku.Text.Utf8Json
         /// 解析する <see cref="Utf8StringSequence" /> 形式の UTF-8 JSON データ。</param>
         /// <param name="propertyNameCaseInsensitive">A value indicating whether property names should be compared case-insensitively.<br/>
         /// プロパティ名を大文字小文字を区別して比較するかどうかを示す値。</param>
+        /// <param name="allowReadingFromString">Numerical values ​​can be considered as starting from the point following the string. Nothing prevents a numerical value from being read from the Number type.<br/>
+        /// 数値は、 String トークンから読み取ることができます。 Number トークンから数値が読み取られるのを防ぐことはありません。</param>
         internal Utf8JsonDocument(Utf8StringSequence utf8Json, bool propertyNameCaseInsensitive, bool allowReadingFromString)
         {
             _sequence = utf8Json;
@@ -254,7 +256,6 @@ namespace YuuSaku.Text.Utf8Json
             }
 
             objectElement.Length = lengthOfChildren;
-            objectElement.ElementType = Utf8JsonElementType.Object;
 
             ref var end = ref AllocElement();
             end.InternalType = InternalElementType.ObjectEnd;
@@ -290,7 +291,6 @@ namespace YuuSaku.Text.Utf8Json
             }
 
             arrayElement.Length = lengthOfChildren;
-            arrayElement.ElementType = Utf8JsonElementType.Array;
 
             ref var end = ref AllocElement();
             end.InternalType = InternalElementType.ArrayEnd;
@@ -303,9 +303,7 @@ namespace YuuSaku.Text.Utf8Json
             element.Position = reader.TokenStartIndex;
             long byteLength = reader.HasValueSequence ? reader.ValueSequence.Length : reader.ValueSpan.Length;
             element.Length = checked((int)byteLength + 2);
-            element.InternalType = InternalElementType.Scalar;
-            element.ElementType = Utf8JsonElementType.Scalar;
-            element.ValueType = Utf8JsonValueType.String;
+            element.InternalType = InternalElementType.ScalarString;
         }
 
         private void ParseNumber(ref StdJson.Utf8JsonReader reader)
@@ -314,9 +312,7 @@ namespace YuuSaku.Text.Utf8Json
             element.Position = reader.TokenStartIndex;
             long byteLength = reader.HasValueSequence ? reader.ValueSequence.Length : reader.ValueSpan.Length;
             element.Length = checked((int)byteLength);
-            element.InternalType = InternalElementType.Scalar;
-            element.ElementType = Utf8JsonElementType.Scalar;
-            element.ValueType = Utf8JsonValueType.Number;
+            element.InternalType = InternalElementType.ScalarNumber;
         }
 
         private void ParseTrue(ref StdJson.Utf8JsonReader reader)
@@ -325,10 +321,7 @@ namespace YuuSaku.Text.Utf8Json
             element.Position = reader.TokenStartIndex;
             long byteLength = reader.HasValueSequence ? reader.ValueSequence.Length : reader.ValueSpan.Length;
             element.Length = checked((int)byteLength);
-            element.ValueOfBoolean = true;
-            element.InternalType = InternalElementType.Scalar;
-            element.ElementType = Utf8JsonElementType.Scalar;
-            element.ValueType = Utf8JsonValueType.Boolean;
+            element.InternalType = InternalElementType.ScalarTrue;
         }
 
         private void ParseFalse(ref StdJson.Utf8JsonReader reader)
@@ -337,10 +330,7 @@ namespace YuuSaku.Text.Utf8Json
             element.Position = reader.TokenStartIndex;
             long byteLength = reader.HasValueSequence ? reader.ValueSequence.Length : reader.ValueSpan.Length;
             element.Length = checked((int)byteLength);
-            element.ValueOfBoolean = false;
-            element.InternalType = InternalElementType.Scalar;
-            element.ElementType = Utf8JsonElementType.Scalar;
-            element.ValueType = Utf8JsonValueType.Boolean;
+            element.InternalType = InternalElementType.ScalarFalse;
         }
 
         private void ParseNull(ref StdJson.Utf8JsonReader reader)
@@ -349,9 +339,7 @@ namespace YuuSaku.Text.Utf8Json
             element.Position = reader.TokenStartIndex;
             long byteLength = reader.HasValueSequence ? reader.ValueSequence.Length : reader.ValueSpan.Length;
             element.Length = checked((int)byteLength);
-            element.InternalType = InternalElementType.Scalar;
-            element.ElementType = Utf8JsonElementType.Scalar;
-            element.ValueType = Utf8JsonValueType.Null;
+            element.InternalType = InternalElementType.ScalarNull;
         }
 
         private ref Utf8JsonInternalElement AllocElement()

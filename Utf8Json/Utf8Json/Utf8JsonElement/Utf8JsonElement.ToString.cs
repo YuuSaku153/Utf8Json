@@ -117,7 +117,12 @@ namespace YuuSaku.Text.Utf8Json
                         {
                             ref readonly var ele = ref eleSeq.FirstSpan[0];
                             _propertyName = nameseq;
-                            if (ele.InternalType == InternalElementType.Scalar)
+                            if (ele.InternalType
+                                is (InternalElementType.ScalarNumber
+                                or InternalElementType.ScalarString
+                                or InternalElementType.ScalarTrue
+                                or InternalElementType.ScalarFalse
+                                or InternalElementType.ScalarNull))
                             {
                                 ScalarAndNameWriteTo( ele);
                             }
@@ -143,7 +148,12 @@ namespace YuuSaku.Text.Utf8Json
                         foreach (var eleSeq in new InternalArrayEnumerator(elementSequence))
                         {
                             ref readonly var ele = ref eleSeq.FirstSpan[0];
-                            if (ele.InternalType == InternalElementType.Scalar)
+                            if (ele.InternalType
+                                is (InternalElementType.ScalarNumber
+                                or InternalElementType.ScalarString
+                                or InternalElementType.ScalarTrue
+                                or InternalElementType.ScalarFalse
+                                or InternalElementType.ScalarNull))
                             {
                                 ScalarWriteTo(ele);
                             }
@@ -161,7 +171,11 @@ namespace YuuSaku.Text.Utf8Json
                         _builder.Append(']');
                         break;
 
-                    case InternalElementType.Scalar:
+                    case InternalElementType.ScalarNumber:
+                    case InternalElementType.ScalarString:
+                    case InternalElementType.ScalarTrue:
+                    case InternalElementType.ScalarFalse:
+                    case InternalElementType.ScalarNull:
                         ScalarWriteTo(element);
                         break;
 

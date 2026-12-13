@@ -160,7 +160,14 @@ namespace YuuSaku.Text.Utf8Json
                 {
                     if (inner.InternalType == InternalElementType.ArrayNextChildren)
                     {
-                        if (elereader.TryPeek(out var inner2) && inner2.InternalType is (InternalElementType.Scalar or InternalElementType.ObjectStart or InternalElementType.ArrayStart))
+                        if (elereader.TryPeek(out var inner2) && inner2.InternalType
+                            is (InternalElementType.ScalarNumber
+                            or InternalElementType.ScalarString
+                            or InternalElementType.ScalarTrue
+                            or InternalElementType.ScalarFalse
+                            or InternalElementType.ScalarNull
+                            or InternalElementType.ObjectStart
+                            or InternalElementType.ArrayStart))
                         {
                             _currentIndex++;
                             _currentValue = elereader.UnreadSequence;

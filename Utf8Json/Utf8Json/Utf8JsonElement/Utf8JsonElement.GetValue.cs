@@ -25,13 +25,17 @@ namespace YuuSaku.Text.Utf8Json
             {
                 throw new ObjectDisposedException(nameof(Utf8JsonDocument));
             }
-            else if (ValueType != Utf8JsonValueType.Boolean)
-            {
-                throw new InvalidOperationException();
-            }
             else
             {
-                return _element.ValueOfBoolean;
+                switch (_element.InternalType)
+                {
+                    case InternalElementType.ScalarTrue:
+                        return true;
+                    case InternalElementType.ScalarFalse:
+                        return false;
+                    default:
+                        throw new InvalidOperationException();
+                }
             }
         }
 
@@ -360,7 +364,11 @@ namespace YuuSaku.Text.Utf8Json
                             var utf8txt = Common.ReadSequence(sequence, strbuf.Span);
                             return Encoding.UTF8.GetString(utf8txt);
                         }
-                    case InternalElementType.Scalar:
+                    case InternalElementType.ScalarNumber:
+                    case InternalElementType.ScalarString:
+                    case InternalElementType.ScalarTrue:
+                    case InternalElementType.ScalarFalse:
+                    case InternalElementType.ScalarNull:
                         {
                             var sequence = document.GetJsonSequence(start.Position, start.Length);
                             using var strbuf = new AllocBytes(start.Length, stackalloc byte[AllocBytes.BytesStackAllocLength]);

@@ -256,8 +256,8 @@ UTF-8 JSON ドキュメントの解析用の設定オプションです。
 | Feature                     | Utf8JsonDocument               | System.Text.Json.JsonDocument |
 |-----------------------------|--------------------------------|-------------------------------|
 | Memory Efficiency           | Higher (no string copies)      | Standard                      |
-| Max JSON Size               | > 2GB                          | Limited by string size        |
-| Max String Value Size       | < 2GB                          | Limited by string size        |
+| Max JSON Size               | > 2GB                          | < 1.5GB                       |
+| Max String Value Size       | < 2GB                          | < 1.5GB                       |
 | Case-Insensitive Properties | ✅ Configurable                | ❌ Not supported             |
 
 ---
@@ -270,4 +270,4 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 
 ## Author
 
-YuuSaku
+Yuuya Sakurai

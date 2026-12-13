@@ -78,7 +78,12 @@ namespace YuuSaku.Text.Utf8Json
                         {
                             ref readonly var ele = ref eleSeq.FirstSpan[0];
                             _propertyName = nameseq;
-                            if (ele.InternalType == InternalElementType.Scalar)
+                            if (ele.InternalType
+                                is (InternalElementType.ScalarNumber
+                                or InternalElementType.ScalarString
+                                or InternalElementType.ScalarTrue
+                                or InternalElementType.ScalarFalse
+                                or InternalElementType.ScalarNull))
                             {
                                 ScalarAndNameWriteTo( ele);
                             }
@@ -96,7 +101,12 @@ namespace YuuSaku.Text.Utf8Json
                         foreach (var eleSeq in new InternalArrayEnumerator(elementSequence))
                         {
                             ref readonly var ele = ref eleSeq.FirstSpan[0];
-                            if (ele.InternalType == InternalElementType.Scalar)
+                            if (ele.InternalType
+                                is (InternalElementType.ScalarNumber
+                                or InternalElementType.ScalarString
+                                or InternalElementType.ScalarTrue
+                                or InternalElementType.ScalarFalse
+                                or InternalElementType.ScalarNull))
                             {
                                 ScalarWriteTo(ele);
                             }
@@ -108,7 +118,11 @@ namespace YuuSaku.Text.Utf8Json
                         _write.WriteEndArray();
                         break;
 
-                    case InternalElementType.Scalar:
+                    case InternalElementType.ScalarNumber:
+                    case InternalElementType.ScalarString:
+                    case InternalElementType.ScalarTrue:
+                    case InternalElementType.ScalarFalse:
+                    case InternalElementType.ScalarNull:
                         ScalarWriteTo(element);
                         break;
 
@@ -147,9 +161,13 @@ namespace YuuSaku.Text.Utf8Json
                 using var namebuf = new AllocBytes(namelen, stackalloc byte[AllocBytes.BytesStackAllocLength]);
                 var utf8txt = Common.ReadSequence(_propertyName, namebuf.Span);
 
-                if (element.ValueType == Utf8JsonValueType.Boolean)
+                if (element.InternalType == InternalElementType.ScalarTrue)
                 {
-                    _write.WriteBoolean(utf8txt, element.ValueOfBoolean);
+                    _write.WriteBoolean(utf8txt, true);
+                }
+                else if(element.InternalType == InternalElementType.ScalarFalse)
+                {
+                    _write.WriteBoolean(utf8txt, false);
                 }
                 else
                 {
@@ -165,9 +183,14 @@ namespace YuuSaku.Text.Utf8Json
             /// <param name="element">The JSON element containing the scalar value.<br/>スカラー値を含む JSON 要素。</param>
             private void ScalarWriteTo(in Utf8JsonInternalElement element)
             {
-                if (element.ValueType == Utf8JsonValueType.Boolean)
+
+                if (element.InternalType == InternalElementType.ScalarTrue)
                 {
-                    _write.WriteBooleanValue(element.ValueOfBoolean);
+                    _write.WriteBooleanValue(true);
+                }
+                else if (element.InternalType == InternalElementType.ScalarFalse)
+                {
+                    _write.WriteBooleanValue(false);
                 }
                 else
                 {

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Buffers;
+using System.Buffers.Binary;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -12,26 +14,49 @@ namespace YuuSaku.Text.Utf8Json
     /// </summary>
     internal struct Utf8JsonInternalElement() : IEquatable<Utf8JsonInternalElement>
     {
-        internal InternalElementType InternalType = InternalElementType.None;
-        private byte _flags = 0;
-        private ushort _positionHi;
-        private uint _positionLo;
-        private int _length;
+        [InlineArray(6)]
+        public struct FixedBuffer6
+        {
+            private byte _element0;
+        }
+
+        [InlineArray(4)]
+        public struct FixedBuffer4
+        {
+            private byte _element0;
+        }
+
+        private FixedBuffer6 _position;
+        private FixedBuffer4 _length;
+
 
         /// <summary>
-        /// Gets or sets the internal element type.<br/>
+        /// Gets or sets the element internal type.<br/>
         /// 内部要素タイプを取得または設定します。
+        /// </summary>
+        public InternalElementType InternalType
+        {
+            get => (InternalElementType)(_position[5] & 0x0F);
+            set => _position[5] = (byte)((_position[5] & 0xF0) | ((byte)value & 0x0F));
+        }
+
+        /// <summary>
+        /// Gets or sets the element type.<br/>
+        /// 要素タイプを取得または設定します。
         /// </summary>
         public Utf8JsonElementType ElementType
         {
-            get
+            get => InternalType switch
             {
-                return (Utf8JsonElementType)(_flags & 0b00000111);
-            }
-            set
-            {
-                _flags = (byte)((_flags & ~0b00000111) | (byte)value);
-            }
+                InternalElementType.ObjectStart => Utf8JsonElementType.Object,
+                InternalElementType.ArrayStart => Utf8JsonElementType.Array,
+                InternalElementType.ScalarNumber => Utf8JsonElementType.Scalar,
+                InternalElementType.ScalarString => Utf8JsonElementType.Scalar,
+                InternalElementType.ScalarTrue => Utf8JsonElementType.Scalar,
+                InternalElementType.ScalarFalse => Utf8JsonElementType.Scalar,
+                InternalElementType.ScalarNull => Utf8JsonElementType.Scalar,
+                _ => Utf8JsonElementType.None,
+            };
         }
 
         /// <summary>
@@ -40,30 +65,15 @@ namespace YuuSaku.Text.Utf8Json
         /// </summary>
         public Utf8JsonValueType ValueType
         {
-            get
+            get => InternalType switch
             {
-                return (Utf8JsonValueType)((_flags & 0b01111000) >> 3);
-            }
-            set
-            {
-                _flags = (byte)((_flags & ~0b01111000) | ((byte)value << 3));
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the boolean value flag stored in the flags.<br/>
-        /// フラグに格納されたブール値フラグを取得または設定します。
-        /// </summary>
-        public bool ValueOfBoolean
-        {
-            get
-            {
-                return (_flags & 0b10000000) != 0 ? true : false;
-            }
-            set
-            {
-                _flags = (byte)((_flags & ~0b10000000) | ((value ? 1 : 0) << 7));
-            }
+                InternalElementType.ScalarNumber => Utf8JsonValueType.Number,
+                InternalElementType.ScalarString => Utf8JsonValueType.String,
+                InternalElementType.ScalarTrue => Utf8JsonValueType.Boolean,
+                InternalElementType.ScalarFalse => Utf8JsonValueType.Boolean,
+                InternalElementType.ScalarNull => Utf8JsonValueType.Null,
+                _ => Utf8JsonValueType.None,
+            };
         }
 
         /// <summary>
@@ -76,14 +86,15 @@ namespace YuuSaku.Text.Utf8Json
         {
             get
             {
-                return ((long)_positionHi << 32) + _positionLo;
+                return ((long)BinaryPrimitives.ReadUInt32LittleEndian(_position) << 12) + ((long)_position[4] << 4) + (_position[5] >> 4);
             }
             set
             {
-                if (0 <= value && value <= 0xFFFFFFFFFFFF)
+                if (0 <= value && value <= 0xFFFFFFFFFFF)
                 {
-                    _positionHi = (ushort)(value >> 32);
-                    _positionLo = (uint)value;
+                    BinaryPrimitives.WriteUInt32LittleEndian(_position, (uint)((ulong)value >> 12));
+                    _position[4] = (byte)((ulong)value >> 4);
+                    _position[5] = (byte)(((uint)value << 4) | (uint)(_position[5] & 0x0F));
                 }
                 else
                 {
@@ -100,11 +111,11 @@ namespace YuuSaku.Text.Utf8Json
         {
             get
             {
-                return _length;
+                return BinaryPrimitives.ReadInt32LittleEndian(_length);
             }
             set
             {
-                _length = value;
+                BinaryPrimitives.WriteInt32LittleEndian(_length, value);
             }
         }
 
