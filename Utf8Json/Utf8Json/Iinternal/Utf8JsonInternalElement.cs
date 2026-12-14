@@ -15,13 +15,13 @@ namespace YuuSaku.Text.Utf8Json
     internal struct Utf8JsonInternalElement() : IEquatable<Utf8JsonInternalElement>
     {
         [InlineArray(6)]
-        public struct FixedBuffer6
+        private struct FixedBuffer6
         {
             private byte _element0;
         }
 
         [InlineArray(4)]
-        public struct FixedBuffer4
+        private struct FixedBuffer4
         {
             private byte _element0;
         }

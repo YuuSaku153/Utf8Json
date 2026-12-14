@@ -1399,6 +1399,78 @@ namespace Utf8Json.Tests.Rfc8259
 
         }
 
+        /// <summary>
+        /// Test: Parsing JSON with extremely long property name (1.5GB).
+        /// テスト：非常に長いプロパティ名（1.5GB）を持つ JSON の解析。
+        /// </summary>
+        [Fact]
+        public void Parse_LargeJson_With1_5GB_PropertyName_ParsesSuccessfully()
+        {
+            // Arrange: Create a JSON with a 1.5GB property name
+            var chunkSize = 1024 * 1024; // 1MB chunks
+            var propertyNameSize = chunkSize * 1501; // 1.5GB
+
+            var propertyName = new byte[propertyNameSize];
+            var builder = new Utf8StringBuilder();
+
+            // Start JSON object with opening brace and quote
+            builder.Append("{\""u8.ToArray());
+
+            // Append property name in chunks (using 'a' character)
+            var chunk = new byte[chunkSize];
+            for (int i = 0; i < propertyNameSize; i += chunkSize)
+            {
+                var remaining = propertyNameSize - i;
+                var currentChunkSize = (int)Math.Min(chunkSize, remaining);
+
+                // Fill chunk with 'a' characters
+                for (int j = 0; j < currentChunkSize; j++)
+                {
+                    chunk[j] = (byte)'a';
+                }
+
+                var memory = new Utf8StringMemory(chunk, 0, currentChunkSize);
+                chunk.AsSpan().CopyTo(propertyName.AsSpan().Slice(i));
+                builder.Append(memory);
+            }
+
+            // Close property name quote and add colon
+            builder.Append("\":"u8.ToArray());
+
+            // Add a simple value
+            builder.Append("\"value\""u8.ToArray());
+
+            // Close JSON object
+            builder.Append("}"u8.ToArray());
+
+            var sequence = builder.AsStringSequence();
+            var parser = new Utf8JsonParserContext(sequence, new Utf8JsonParserOptions
+            {
+                AllowReadingFromString = true,
+            });
+
+            // Act & Assert: Should parse without memory issues
+            using var document = parser.Parse();
+            var rootElement = document.RootElement;
+
+            Assert.Equal(Utf8JsonElementType.Object, rootElement.ElementType);
+
+            // Verify we can access the property (search by iterating since name is too long)
+            var foundProperty = false;
+            foreach (var prop in rootElement.EnumerateObject())
+            {
+                foundProperty = true;
+                Assert.Equal("value", prop.Value.GetString());
+                // Property name should be very long (1.5GB)
+                Assert.Equal(propertyNameSize, prop.Key.Length);
+                break;
+            }
+
+            Assert.True(foundProperty, "Expected to find at least one property with 1.5GB name");
+
+            Assert.Equal("value", rootElement[propertyName]?.GetString());
+        }
+
         #endregion
     }
 }

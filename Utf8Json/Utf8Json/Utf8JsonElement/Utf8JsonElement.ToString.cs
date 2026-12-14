@@ -58,18 +58,17 @@ namespace YuuSaku.Text.Utf8Json
             /// The StringBuilder used to construct the output string.<br/>
             /// 出力文字列を構築するために使用される StringBuilder。
             /// </summary>
-            public readonly StringBuilder _builder;
+            internal readonly StringBuilder _builder;
             /// <summary>
             /// The helper for accessing byte sequences in the JSON document.<br/>
             /// JSON ドキュメント内のバイトシーケンスにアクセスするためのヘルパー。
             /// </summary>
-            public ByteSequenceHelper _sequence;
+            private ByteSequenceHelper _sequence;
             /// <summary>
             /// The current property name being processed.<br/>
             /// 現在処理中のプロパティ名。
             /// </summary>
-            public Utf8StringSequence _propertyName;
-
+            private Utf8StringSequence _propertyName;
             /// <summary>
             /// DebuggerDisplay
             /// </summary>
@@ -81,7 +80,7 @@ namespace YuuSaku.Text.Utf8Json
             /// </summary>
             /// <param name="sequence">The byte sequence helper for accessing JSON data.<br/>JSON データにアクセスするためのバイトシーケンスヘルパー。</param>
             /// <param name="isDebuggerDisplay"/>
-            public ToStringHelper(ByteSequenceHelper sequence, bool isDebuggerDisplay = false)
+            internal ToStringHelper(ByteSequenceHelper sequence, bool isDebuggerDisplay = false)
             {
                 _builder = new(128);
                 _sequence = sequence;
@@ -94,7 +93,7 @@ namespace YuuSaku.Text.Utf8Json
             /// JSON 要素シーケンスを文字列ビルダーに書き込みます。
             /// </summary>
             /// <param name="elementSequence">The sequence of JSON elements to write.<br/>書き込む JSON 要素のシーケンス。</param>
-            public void WriteTo(ReadOnlySequence<Utf8JsonInternalElement> elementSequence)
+            internal void WriteTo(ReadOnlySequence<Utf8JsonInternalElement> elementSequence)
             {
                 bool flag = false;
                 ref readonly var element = ref elementSequence.FirstSpan[0];
