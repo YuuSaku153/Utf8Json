@@ -16,7 +16,7 @@
     <RepositoryUrl>https://github.com/YuuSaku153/Utf8Json</RepositoryUrl>
     <PackageTags>Utf8Json</PackageTags>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Company>+</Company>
+    <Company>-</Company>
     <PackageId>YuuSaku.Text.Utf8Json</PackageId>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Authors>Yuuya Sakurai</Authors>

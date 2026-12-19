@@ -119,7 +119,7 @@ Represents a JSON element that can be enumerated and converted to various types.
 ### Requirements
 
 - .NET 10.0 or later
-- `YuuSaku.Text.Utf8String` package (version 1.3.3 or later)
+- `YuuSaku.Text.Utf8String` package (version 2.0.0 or later)
 
 ### License
 
@@ -243,7 +243,7 @@ UTF-8 JSON ドキュメントの解析用の設定オプションです。
 ### 要件
 
 - .NET 10.0 以降
-- `YuuSaku.Text.Utf8String` パッケージ（バージョン 1.3.3 以降）
+- `YuuSaku.Text.Utf8String` パッケージ（バージョン 2.0.0 以降）
 
 ### ライセンス
 
