@@ -40,7 +40,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -72,7 +72,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -104,7 +104,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -136,7 +136,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -168,7 +168,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -200,7 +200,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -232,7 +232,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -264,7 +264,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -296,7 +296,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -328,7 +328,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -360,7 +360,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -392,7 +392,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -453,7 +453,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -485,7 +485,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -517,7 +517,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
@@ -549,7 +549,7 @@ namespace Utf8Json.Tests.Utf8JsonElement
 
             // Act
             await rootElement.WriteToAsync(writer);
-            await writer.FlushAsync();
+            await writer.FlushAsync(TestContext.Current.CancellationToken);
 
             // Assert
             var result = Encoding.UTF8.GetString(ms.ToArray());
